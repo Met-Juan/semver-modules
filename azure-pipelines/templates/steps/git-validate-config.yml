@@ -1,0 +1,7 @@
+steps:
+  - script: |
+      echo "🔍 Validando configuración del pipeline..."
+      git config user.email
+      git config user.name
+    displayName: "Verify Git Configuration"
+    continueOnError: false

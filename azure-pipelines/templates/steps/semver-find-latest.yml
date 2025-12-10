@@ -1,0 +1,25 @@
+steps:
+  - script: |
+      # 🔍 PASO 1: Buscar tags que cumplan EXACTAMENTE con formato SemVer (x.y.z)
+      # - git tag -l: lista todos los tags del repositorio
+      # - --sort=-v:refname: ordena de mayor a menor versión (descendente)
+      # - grep -E '^[0-9]+\.[0-9]+\.[0-9]+$': FILTRA SOLO tags con formato x.y.z
+      #   * El ^ asegura que comienza con dígitos (no "v1.2.3" o "release-1.2.3")
+      #   * El $ asegura que termina después del patch (no "1.2.3.zpq" o "1.2.3-rc1")
+      # - head -n 1: toma el PRIMERO (el más reciente)
+      #
+      # EJEMPLO: Si los tags son [v1.5.0, 1.4.5, 1.4.4.zpq, 1.2.3]
+      #          El grep descarta v1.5.0 y 1.4.4.zpq, y devuelve 1.4.5 y 1.2.3
+      #          Y devolvería 1.4.5 como "Ganador" 
+      latest_tag=$(git tag -l --sort=-v:refname | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)
+      
+      # 🔍 PASO 2: Si NO hay tags válidos, comenzar desde cero
+      if [[ -z "$latest_tag" ]]; then
+        echo "⚠️  No valid SemVer tags found. Starting from 0.0.0"
+        latest_tag="0.0.0"
+      fi
+      
+      echo "##vso[task.setvariable variable=LATEST_TAG]$latest_tag"
+      echo "📌 Latest SemVer tag candidate: $latest_tag"
+    displayName: "Find Latest SemVer Tag"
+    continueOnError: false

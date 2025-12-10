@@ -1,0 +1,7 @@
+steps:
+  - script: |
+      git fetch --tags
+      echo "✅ Tags fetched successfully"
+      echo "Total tags: $(git tag -l | wc -l)"
+    displayName: "Fetch Git Tags"
+    continueOnError: false

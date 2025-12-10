@@ -1,0 +1,14 @@
+steps:
+  - script: |
+      echo "##[section]🎉 Pipeline Execution Summary"
+      echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+      echo "Latest tag:          $(LATEST_TAG)"
+      echo "New tag:             $(NEW_TAG)"
+      echo "Source branch:       $(Build.SourceBranchName)"
+      echo "Repository:          $(Build.Repository.Name)"
+      echo "Commit:              $(Build.SourceVersion)"
+      echo "Timestamp:           $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+      echo "Build ID:            $(Build.BuildId)"
+      echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    displayName: "Pipeline Execution Summary"
+    condition: succeeded()

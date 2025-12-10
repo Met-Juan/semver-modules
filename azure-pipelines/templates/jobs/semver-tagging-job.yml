@@ -1,0 +1,23 @@
+jobs:
+  - job: SemVerTag
+    displayName: "Generate and Push SemVer Tag"
+    pool:
+      name: Auto-Scaling-Agents-Linux
+
+    steps:
+      - checkout: self
+        persistCredentials: true
+
+      - template: ../steps/git-validate-config.yml
+      
+      - template: ../steps/git-fetch-tags.yml
+      
+      - template: ../steps/semver-find-latest.yml
+      
+      - template: ../steps/semver-validate-format.yml
+      
+      - template: ../steps/semver-calculate-next.yml
+      
+      - template: ../steps/git-tag-and-push.yml
+      
+      - template: ../steps/pipeline-summary.yml

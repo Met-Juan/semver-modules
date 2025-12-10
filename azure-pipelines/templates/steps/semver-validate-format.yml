@@ -1,0 +1,23 @@
+steps:
+  - script: |
+      latest_tag=$(LATEST_TAG)
+      
+      # 🛡️ VALIDACIÓN DE SEGURIDAD - Verificar formato SemVer
+      # Esta es una "línea defensiva" adicional: aunque grep ya filtró,
+      # nos aseguramos que la variable realmente contiene SemVer válido.
+      # Si de algún modo llega un valor corrupto, lo detectamos antes de procesarlo.
+      #
+      # RAZÓN: Si no validamos y recibimos un formato inesperado en el parse,
+      #        la siguiente sección (IFS y read) podría producir valores NULL
+      #        que harían que las operaciones aritméticas fallen o causen comportamiento impredecible.
+      
+      if ! [[ "$latest_tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "❌ ERROR: Invalid SemVer format detected"
+        echo "Expected format: x.y.z (e.g., 1.2.3)"
+        echo "Got: $latest_tag"
+        exit 1
+      fi
+      
+      echo "✅ Format validation passed: $latest_tag"
+    displayName: "Validate SemVer Format"
+    continueOnError: false

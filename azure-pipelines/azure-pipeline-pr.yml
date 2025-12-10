@@ -1,0 +1,16 @@
+trigger:
+  branches:
+    include:
+      - release/*
+
+pr:
+  branches:
+    include:
+      - "*"
+
+stages:
+  - stage: AutoVersioning
+    displayName: "Auto Versioning (SemVer)"
+    
+    jobs:
+      - template: templates/jobs/semver-tagging-job.yml

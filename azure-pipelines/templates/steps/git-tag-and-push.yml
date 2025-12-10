@@ -1,0 +1,26 @@
+steps:
+  - script: |
+      new_tag=$(NEW_TAG)
+      
+      echo "##[group]🏷️  Creating and pushing tag: $new_tag"
+      
+      git config user.email "mail@domain.com"
+      git config user.name "DevSecOps Bot"
+      
+      # 🛡️ VALIDACIÓN: Verificar que el tag NO exista ya
+      # Esto previene conflictos y fallos inesperados si se re-ejecuta el pipeline
+      if git rev-parse "$new_tag" >/dev/null 2>&1; then
+        echo "❌ ERROR: Tag $new_tag already exists!"
+        echo "🔍 Existing tag info:"
+        git show "$new_tag" --no-patch --pretty=format:"%ai - %s"
+        exit 1
+      fi
+      
+      git tag "$new_tag"
+      git push origin "$new_tag"
+      
+      echo "✅ Tag $new_tag pushed successfully"
+      echo "##[endgroup]"
+    displayName: "Create and Push SemVer Tag"
+    failOnStderr: true
+    continueOnError: false
